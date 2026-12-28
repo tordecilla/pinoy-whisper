@@ -1,0 +1,12 @@
+# Only public source, docs and tests belong here.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/TRAINING.md
+!/references.bib
+!/requirements*.txt
+!/scripts/
+!/scripts/*.py
+!/tests/
+!/tests/test_*.py

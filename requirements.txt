@@ -1,0 +1,2 @@
+# Inference on CPU or CUDA. Training dependencies live in requirements-training.txt.
+faster-whisper==1.2.1

@@ -1,0 +1,5 @@
+# Freeze training scripts byte for byte. The evaluation protocol hashes them.
+*.py -text whitespace=cr-at-eol
+*.md text eol=lf
+*.txt text eol=lf
+*.bib text eol=lf
