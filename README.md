@@ -1,6 +1,10 @@
 # Pinoy Whisper Turbo
 
-[**Get the model on Hugging Face**](https://huggingface.co/jaemark/pinoy-whisper-turbo) · [Model files](https://huggingface.co/jaemark/pinoy-whisper-turbo/tree/main) · [Accuracy by language](https://huggingface.co/jaemark/pinoy-whisper-turbo#how-well-did-pinoy-whisper-transcribe-each-language)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tordecilla/pinoy-whisper-workshop/blob/main/pinoy_whisper.ipynb)
+
+**[Try Pinoy Whisper in your browser](https://colab.research.google.com/github/tordecilla/pinoy-whisper-workshop/blob/main/pinoy_whisper.ipynb).** Upload a recording and download a text transcript and timed subtitles. No local setup required. [Workshop guide](https://github.com/tordecilla/pinoy-whisper-workshop)
+
+[**Get the model on Hugging Face**](https://huggingface.co/jaemark/pinoy-whisper-turbo) · [Model files](https://huggingface.co/jaemark/pinoy-whisper-turbo/tree/main) · [Accuracy by language](#accuracy-by-language)
 
 Pinoy Whisper Turbo transcribes **Bikolano, Cebuano, Hiligaynon, Ilokano, Kapampangan, Pangasinan, Tausug, Waray-Waray, Filipino and English**. It’s a version of OpenAI’s Whisper Large V3 Turbo fine-tuned on Philippine speech.
 
@@ -81,31 +85,45 @@ Listen at each speaker change, especially when a short answer follows a long que
 
 ## Work offline
 
-Download these five files from [Hugging Face](https://huggingface.co/jaemark/pinoy-whisper-turbo/tree/main) and put them together in a folder called `pinoy-whisper-turbo`.
-
-- `model.bin`
-- `config.json`
-- `tokenizer.json`
-- `preprocessor_config.json`
-- `vocabulary.json`
-
-Pass that folder to Faster Whisper in place of the Hugging Face model ID.
+Run this once while online to save the Faster Whisper model in `./pinoy-whisper-turbo`.
 
 ```python
-model = WhisperModel("./pinoy-whisper-turbo", device="cpu", compute_type="int8", local_files_only=True)
+from huggingface_hub import snapshot_download
+
+snapshot_download(
+    repo_id="jaemark/pinoy-whisper-turbo",
+    local_dir="./pinoy-whisper-turbo",
+    allow_patterns=["model.bin", "config.json", "preprocessor_config.json", "tokenizer.json", "vocabulary.json"],
+)
 ```
 
-Or use the command line with `--model`. This reads the files directly without contacting Hugging Face.
+When offline, replace `"jaemark/pinoy-whisper-turbo"` in your `WhisperModel` call with `"./pinoy-whisper-turbo"`.
 
-```sh
-python scripts/transcribe.py recording.wav --model ./pinoy-whisper-turbo --output offline.txt
-```
+## Accuracy by language
 
-## How accurate is it?
+On short recordings of people reading aloud, Pinoy Whisper averaged **25 word errors per 100 words** across eight regional languages, down from **56** for the original Whisper Turbo. Kapampangan saw the biggest drop, from about 70 errors to 28 per 100 words.
 
-On short recordings of people reading aloud, Pinoy Whisper averaged **25 word errors per 100 words** across eight regional languages, down from **56** for the original Turbo. Both models used automatic language detection and CUDA FP16. The test used different speakers and sentences from those used for training.
+We tested both models on the same 1,457 recordings from 100 people. We kept those speakers and sentences out of training and model selection. Both models used automatic language detection and CUDA FP16.
 
-See the [model card](https://huggingface.co/jaemark/pinoy-whisper-turbo) for per-language results, test settings and examples from regional news. For the experiment scripts and Windows CUDA training setup, see [how we trained and evaluated the model](TRAINING.md).
+**Word error rate (WER)** counts words the model changed, missed or added per 100 words in the reference text. **Character error rate (CER)** counts the same mistakes one character at a time. Lower scores are better.
+
+| Language | Clips | Speakers | Turbo WER | Pinoy WER | Turbo CER | Pinoy CER |
+|---|---:|---:|---:|---:|---:|---:|
+| Bikolano | 325 | 20 | 42.09% | 19.04% | 10.31% | 4.52% |
+| Cebuano | 167 | 13 | 55.54% | 33.63% | 15.30% | 9.25% |
+| Hiligaynon | 107 | 9 | 46.84% | 14.01% | 11.85% | 3.06% |
+| Ilokano | 161 | 12 | 58.72% | 23.33% | 13.11% | 4.98% |
+| Kapampangan | 243 | 17 | 70.49% | 27.51% | 19.36% | 6.96% |
+| Pangasinan | 42 | 3 | 62.25% | 32.12% | 17.99% | 9.51% |
+| Tausug | 42 | 3 | 60.86% | 31.80% | 15.89% | 6.26% |
+| Waray-Waray | 95 | 7 | 54.85% | 19.70% | 12.82% | 5.28% |
+| **Regional average** | **1,182** | **84** | **56.45%** | **25.14%** | **14.58%** | **6.23%** |
+| Filipino | 217 | 13 | 12.75% | 8.63% | 5.28% | 2.50% |
+| English | 58 | 3 | 6.22% | 4.91% | 3.04% | 2.16% |
+
+The regional average gives each of the first eight languages equal weight. We scored Filipino and English separately. Only three speakers each contributed to the Pangasinan, Tausug and English tests, so their scores could change substantially with a different group of speakers.
+
+See the [model card](https://huggingface.co/jaemark/pinoy-whisper-turbo) for how we scored the recordings and what happened on regional news. You can also [download the full results](https://huggingface.co/jaemark/pinoy-whisper-turbo/resolve/7bf3d32e3ff84a7df03855d3f4a961996e7db35c/evaluation.json) or read [how we trained and evaluated the model](TRAINING.md).
 
 ## Credits
 
