@@ -1,8 +1,8 @@
 # Pinoy Whisper Turbo
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tordecilla/pinoy-whisper-workshop/blob/main/pinoy_whisper.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1WJ84R76of6wkd34j7rKBqyU9C-W31zel)
 
-**[Try Pinoy Whisper in your browser](https://colab.research.google.com/github/tordecilla/pinoy-whisper-workshop/blob/main/pinoy_whisper.ipynb).** Upload a recording and download a text transcript and timed subtitles. No local setup required. [Workshop guide](https://github.com/tordecilla/pinoy-whisper-workshop)
+**[Try Pinoy Whisper in your browser](https://colab.research.google.com/drive/1WJ84R76of6wkd34j7rKBqyU9C-W31zel).** Upload a recording and download a text transcript and timed subtitles. No local setup required.
 
 [**Get the model on Hugging Face**](https://huggingface.co/jaemark/pinoy-whisper-turbo) · [Model files](https://huggingface.co/jaemark/pinoy-whisper-turbo/tree/main) · [Accuracy by language](#accuracy-by-language)
 
